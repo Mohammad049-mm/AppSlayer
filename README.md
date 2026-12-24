@@ -1,67 +1,62 @@
-AppSlayer
+# AppSlayer
 
-AppSlayer ist ein schlankes, modernes GTK4/Libadwaita-Dienstprogramm für Linux, mit dem sich geöffnete Desktop-Anwendungen, Flatpaks und AppImages schnell und zuverlässig sofort beenden lassen – ohne unübersichtliche System- und Hintergrundprozesse.
+**AppSlayer** ist ein schlankes GTK4/Libadwaita-Tool für Linux, mit dem du geöffnete Desktop-Apps, Flatpaks und AppImages sofort beenden kannst – komplett ohne unübersichtliche System- oder Hintergrundprozesse.
 
-Funktionen
+## Highlights
 
-• Fokus auf echte Apps: Filtert System- und Hintergrunddienste automatisch heraus und zeigt nur laufende Flatpaks, AppImages und geöffnete Desktop-Anwendungen an.
-• Multi-Format-Unterstützung:
-	• Flatpak: Erkennt laufende Flatpak-Instanzen samt echtem App-Namen und beendet sie sauber über flatpak kill.
-	• AppImage: Erkennt ausgeführte .AppImage-Dateien automatisch über Umgebungsvariablen und Prozesspfade.
-	• System-Apps: Listet geöffnete Desktop-Programme (.desktop-Anwendungen / Fenster) mit lesbarem Programmnamen auf und beendet auch Multi-Prozess-Apps (z. B. VS Code oder Browser) zuverlässig.
-• Natives GNOME-Design: Gebaut mit Python, GTK 4 und Libadwaita (Adw.ApplicationWindow), inklusive Tastatursteuerung (Esc zum Schließen) und Live-Aktualisierung.
+* **Nur echte Anwendungen:** Blendet Hintergrunddienste aus und zeigt ausschließlich aktive Apps an.
+* **Flatpak, AppImage & Desktop-Apps:** Erkennt laufende Flatpak-Instanzen (`flatpak kill`), AppImages sowie reguläre Desktop-Programme samt all ihrer Unterprozesse.
+* **Natives GNOME-Design:** Gebaut mit Python, GTK 4 und Libadwaita – inklusive Live-Aktualisierung und `Esc`-Steuerung.
 
-Voraussetzungen
+## Abhängigkeiten
 
-Stelle sicher, dass Python 3 sowie die GTK4- und Libadwaita-Bindings auf deinem System installiert sind:
-• Fedora / RHEL:bash
-sudo dnf install python3-gobject gtk4 libadwaita
-Verwende Code mit Vorsicht.
-• Ubuntu / Debian:bash
-sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1
-Verwende Code mit Vorsicht.
-• Arch Linux:bash
-sudo pacman -S python-gobject gtk4 libadwaita
-Verwende Code mit Vorsicht.
-(Optional: Für die Fenstererkennung unter X11/XWayland kann zusätzlich wmctrl installiert werden.)
+* **Fedora:**
+  ```bash
+  sudo dnf install python3-gobject gtk4 libadwaita
+  ```
+* **Ubuntu / Debian:**
+  ```bash
+  sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1
+  ```
+* **Arch Linux:**
+  ```bash
+  sudo pacman -S python-gobject gtk4 libadwaita
+  ```
 
-Installation & Einrichtung
+## Schnellinstallation
 
-1. Repository klonen:bash
-git clone https://github.com/DEIN_BENUTZERNAME/AppSlayer.git
+Klone das Repository und installiere AppSlayer samt Icon und App-Starter ins Benutzerverzeichnis:
+
+```bash
+git clone https://github.com
 cd AppSlayer
-Verwende Code mit Vorsicht.
-2. Skript ausführbar machen:bash
+
 chmod +x killapp
-Verwende Code mit Vorsicht.
-3. App-Icon ins System integrieren:bash
-mkdir -p ~/.local/share/icons/hicolor/scalable/apps
+mkdir -p ~/.local/bin ~/.local/share/icons/hicolor/scalable/apps ~/.local/share/applications
+cp killapp ~/.local/bin/appslayer
 cp appslayer.svg ~/.local/share/icons/hicolor/scalable/apps/dev.local.AppSlayer.svg
 gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor
-Verwende Code mit Vorsicht.
-4. Starter im Anwendungsmenü anlegen (optional):
-Erstelle die Datei ~/.local/share/applications/dev.local.AppSlayer.desktop:ini
+
+cat << INNER_EOF > ~/.local/share/applications/dev.local.AppSlayer.desktop
 [Desktop Entry]
 Name=AppSlayer
 Comment=Geöffnete Apps, Flatpaks und AppImages sofort beenden
-Exec=/pfad/zu/AppSlayer/killapp
+Exec=\$HOME/.local/bin/appslayer
 Icon=dev.local.AppSlayer
 Terminal=false
 Type=Application
 Categories=System;Utility;
-Verwende Code mit Vorsicht.
+INNER_EOF
+```
 
-Nutzung
+## Bedienung
 
-Starte AppSlayer direkt über das Terminal oder über dein Anwendungsmenü:
-bash
-./killapp
-Verwende Code mit Vorsicht.
-1. Wähle die gewünschte Anwendung in der Liste aus.
-2. Klicke auf Sofort beenden.
-3. Die Liste aktualisiert sich automatisch; mit Schließen oder Esc beendest du AppSlayer.
-Tipp: Lege ./killapp in deinen Desktop-Einstellungen auf ein globales Tastenkürzel (z. B. Strg + Alt + Esc), um hängende Programme jederzeit sofort zu schließen.
+1. Starte **AppSlayer** über das Anwendungsmenü oder im Terminal mit `appslayer`.
+2. Wähle die hängende App aus der Liste aus.
+3. Klicke auf **Sofort beenden** (oder drücke `Esc` zum Schließen des Fensters).
 
-Lizenz
+> **Tipp:** Lege den Befehl `appslayer` in deinen Systemeinstellungen auf ein Tastenkürzel (z. B. `Strg + Alt + Esc`).
 
-Dieses Projekt steht unter der MIT-Lizenz.# AppSlayer
+## Lizenz
+
+MIT-Lizenz
