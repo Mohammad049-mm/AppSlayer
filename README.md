@@ -28,12 +28,12 @@
 Klone das Repository und installiere AppSlayer samt Icon und App-Starter ins Benutzerverzeichnis:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/Mohammad049-mm/AppSlayer.git
 cd AppSlayer
 
-chmod +x killapp
+chmod +x killapp.py
 mkdir -p ~/.local/bin ~/.local/share/icons/hicolor/scalable/apps ~/.local/share/applications
-cp killapp ~/.local/bin/appslayer
+cp killapp.py ~/.local/bin/appslayer
 cp appslayer.svg ~/.local/share/icons/hicolor/scalable/apps/dev.local.AppSlayer.svg
 gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor
 
